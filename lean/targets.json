@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "b18f024606a67b809aeeda90f95f825726d7e9f89acb7ea28321da23b8e51658",
-      "source": {
-        "revision": "9fbe231f620cdfd1697258027eadbd6ea4b47a29",
-        "path": "README.md",
-        "sha256": "9893b108a0e3512605a23ace562616d163c62d7264bca8fbbca6c982e8756ed7",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Printed p. 32 (PDF p. 8), the finiteness expectation in the sentence beginning “One would expect”, for powers of two plus one.",
-        "prior_credit": "P. A. CrowdMath proved conditional finiteness under the abc conjecture in Theorem 2.3, with base two and positive shift one. The Formal Conjectures authors recorded the finiteness statement in Lean."
-      },
       "reading": {
         "en": {
           "statement": "Are there only finitely many indices $n$ for which $2^n+1$ is a powerful positive integer?",
@@ -35,7 +23,43 @@
           "title": "二的幂加一中强幂数的有限性（Erdős 第 936 题）",
           "value": "该目标刻画二的幂加一产生强幂数的下标是否有限。其否定断言任意大的下界以上仍有下标产生强幂数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "n=0、1、2 分别给出 2、3、5，皆非强幂数，有限前缀的取舍不影响有限性。值 1 因没有素因子而符合定义，零在定义域外，两值均未出现于本数列。",
+        "correspondence": {
+          "conclusion": "仅有限多个 n 使 2^n+1 为强幂数。命题的经典否定断言给定任意自然数 B，存在 n≥B 使 2^n+1 为强幂数。",
+          "correspondence": "有限下标集合能选出一个至少为三且超过每个成员的 N。有阈值见证时，强幂数下标落在 {0,…,N−1}。由于 2^n+1 严格递增，有限值与有限下标也等价。",
+          "definitions": "原刊印刷页 31 将 r-powerful 定义为每个素因子的指数至少为 r。本题取 r=2，即素数 p 整除某项便要求 p² 整除该项。",
+          "hypotheses": "指数取自然数，数列项至少为二。Target.lean 允许阈值 N≥3，任意有限上界均可上移到该范围。",
+          "reviewer": "site-review-2w48vQz3D3EAwMZTTMD-voQnKHW4imQ53ZYqVM3fG_4",
+          "scope": "本次核对覆盖二的幂加一这支的完整有限性原问。原段还提出 Q_r 的估计以及其他数列和符号分支。abc 是 CrowdMath 定理的文献假设。",
+          "source_statement": "Er76d 印刷页 32（PDF 第 8 页）倒数第二段列出 2^n±1 与 n!±1，并写道 “One would expect that these numbers can be powerful for only a finite number of n.” 候选取 2^n+1 的有限性。"
+        },
+        "dependencies": "本轮对冻结 Lean 源码作静态核读并核对 SHA-256，以固定 Formal Conjectures 声明对照范围。双语题面与假设由同版 KaTeX 本地生成 HTML 和 MathML。编译、内核和题仓 CI 属后续独立验收。",
+        "domains": "指数、阈值、素数候选与被整除值均用自然数。每个数列项为正，故题面的正整数定义可直接用于目标。",
+        "evidence": {
+          "audit_sha256": "dc400868a5ddf7d761d96b5b48f0f829d6160472325ac99e0d660e90d87d1534",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1c9168c6505df3224d62bcbebf9deac0188146e36f8b35a73dbb3071440693ec"
+        },
+        "nonvacuity": "每个阈值后的自然数域都有无穷多个指数。n=3 给出强幂数 9，n=4 给出非强幂数 17，判定条件区分了两类项。",
+        "preparer": "site-publication-9fbe231f620cdfd1697258027eadbd6ea4b47a29",
+        "reviewer": "site-review-2w48vQz3D3EAwMZTTMD-voQnKHW4imQ53ZYqVM3fG_4",
+        "source_sha256": "9893b108a0e3512605a23ace562616d163c62d7264bca8fbbca6c982e8756ed7",
+        "target_digest": "b18f024606a67b809aeeda90f95f825726d7e9f89acb7ea28321da23b8e51658"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed p. 32 (PDF p. 8), the finiteness expectation in the sentence beginning “One would expect”, for powers of two plus one.",
+        "path": "README.md",
+        "prior_credit": "P. A. CrowdMath proved conditional finiteness under the abc conjecture in Theorem 2.3, with base two and positive shift one. The Formal Conjectures authors recorded the finiteness statement in Lean.",
+        "revision": "9fbe231f620cdfd1697258027eadbd6ea4b47a29",
+        "sha256": "9893b108a0e3512605a23ace562616d163c62d7264bca8fbbca6c982e8756ed7"
+      },
+      "state": "ready",
+      "target_digest": "b18f024606a67b809aeeda90f95f825726d7e9f89acb7ea28321da23b8e51658"
     }
   }
 }

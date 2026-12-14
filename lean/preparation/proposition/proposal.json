@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$2^n+1$",
+      "id": "sequence",
+      "lean_fragment": "((2 : ℕ) ^ n + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The index $n$ runs through the nonnegative integers.",
+      "id": "indices",
+      "lean_fragment": "∀ n : ℕ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A positive integer $m$ is powerful if $p^2\\mid m$ for every prime $p$ with $p\\mid m$.",
+      "id": "powerful",
+      "lean_fragment": "∀ p : ℕ, Nat.Prime p → p ∣ ((2 : ℕ) ^ n + 1) →\n      p ^ 2 ∣ ((2 : ℕ) ^ n + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "使 $2^n+1$ 成为强幂数的下标 $n$ 是否只有有限多个？",
+      "id": "finiteness",
+      "lean_fragment": "∃ N : ℕ, 3 ≤ N ∧\n  ∀ n : ℕ, N ≤ n →\n    ¬ (∀ p : ℕ, Nat.Prime p → p ∣ ((2 : ℕ) ^ n + 1) →\n      p ^ 2 ∣ ((2 : ℕ) ^ n + 1))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9fbe231f620cdfd1697258027eadbd6ea4b47a29",
+  "reading": {
+    "en": {
+      "contribution": "The Lean4Human target expresses the finiteness question with a natural-number threshold and the prime-square divisibility predicate. A disproof would give powerful values at arbitrarily large indices.",
+      "credit": "Paul Erdős stated the expectation in his 1976 proceedings paper on printed page 32. P. A. CrowdMath proved finiteness for this branch assuming the abc conjecture. The Formal Conjectures authors recorded the open statement in Lean.",
+      "motivation": "The problem asks how often adding one to a power of two leaves every prime divisor repeated. It isolates the plus branch of Erdős’s finiteness expectation.",
+      "statement": "Are there only finitely many indices $n$ for which $2^n+1$ is a powerful positive integer?",
+      "title": "Finiteness of powerful values among powers of two plus one (Erdős Problem 936)"
+    },
+    "zh": {
+      "contribution": "本站用自然数阈值与素因子平方整除的判据形式化有限性。否证将给出任意大下标处的强幂数项。",
+      "credit": "Paul Erdős 在 1976 年论文的印刷页 32 提出有限性期望。P. A. CrowdMath 在 abc 猜想下证明本分支的有限性。Formal Conjectures 作者用 Lean 登记了开放命题。",
+      "motivation": "二的幂加一之后，每个素因子都至少出现两次的情形会出现多少次？本题记录 Erdős 有限性猜想中的二的幂加一分支。",
+      "statement": "使 $2^n+1$ 成为强幂数的下标 $n$ 是否只有有限多个？",
+      "title": "二的幂加一中强幂数的有限性（Erdős 第 936 题）"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-223149-27B5-PowerfulPowersOfTwoPlusOneAreFinite",
+  "review_scope": {
+    "boundary_cases": "n=0、1、2 分别给出 2、3、5，皆非强幂数，有限前缀的取舍不影响有限性。值 1 因没有素因子而符合定义，零在定义域外，两值均未出现于本数列。",
+    "correspondence": {
+      "conclusion": "仅有限多个 n 使 2^n+1 为强幂数。命题的经典否定断言给定任意自然数 B，存在 n≥B 使 2^n+1 为强幂数。",
+      "correspondence": "有限下标集合能选出一个至少为三且超过每个成员的 N。有阈值见证时，强幂数下标落在 {0,…,N−1}。由于 2^n+1 严格递增，有限值与有限下标也等价。",
+      "definitions": "原刊印刷页 31 将 r-powerful 定义为每个素因子的指数至少为 r。本题取 r=2，即素数 p 整除某项便要求 p² 整除该项。",
+      "hypotheses": "指数取自然数，数列项至少为二。Target.lean 允许阈值 N≥3，任意有限上界均可上移到该范围。",
+      "reviewer": "site-review-2w48vQz3D3EAwMZTTMD-voQnKHW4imQ53ZYqVM3fG_4",
+      "scope": "本次核对覆盖二的幂加一这支的完整有限性原问。原段还提出 Q_r 的估计以及其他数列和符号分支。abc 是 CrowdMath 定理的文献假设。",
+      "source_statement": "Er76d 印刷页 32（PDF 第 8 页）倒数第二段列出 2^n±1 与 n!±1，并写道 “One would expect that these numbers can be powerful for only a finite number of n.” 候选取 2^n+1 的有限性。"
+    },
+    "dependencies": "本轮对冻结 Lean 源码作静态核读并核对 SHA-256，以固定 Formal Conjectures 声明对照范围。双语题面与假设由同版 KaTeX 本地生成 HTML 和 MathML。编译、内核和题仓 CI 属后续独立验收。",
+    "domains": "指数、阈值、素数候选与被整除值均用自然数。每个数列项为正，故题面的正整数定义可直接用于目标。",
+    "nonvacuity": "每个阈值后的自然数域都有无穷多个指数。n=3 给出强幂数 9，n=4 给出非强幂数 17，判定条件区分了两类项。",
+    "preparer": "site-publication-9fbe231f620cdfd1697258027eadbd6ea4b47a29",
+    "reviewer": "site-review-2w48vQz3D3EAwMZTTMD-voQnKHW4imQ53ZYqVM3fG_4",
+    "source_sha256": "9893b108a0e3512605a23ace562616d163c62d7264bca8fbbca6c982e8756ed7",
+    "target_digest": "b18f024606a67b809aeeda90f95f825726d7e9f89acb7ea28321da23b8e51658"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Printed p. 32 (PDF p. 8), the finiteness expectation in the sentence beginning “One would expect”, for powers of two plus one.",
+    "path": "README.md",
+    "prior_credit": "P. A. CrowdMath proved conditional finiteness under the abc conjecture in Theorem 2.3, with base two and positive shift one. The Formal Conjectures authors recorded the finiteness statement in Lean.",
+    "revision": "9fbe231f620cdfd1697258027eadbd6ea4b47a29",
+    "sha256": "9893b108a0e3512605a23ace562616d163c62d7264bca8fbbca6c982e8756ed7"
+  },
+  "source_digest": "9893b108a0e3512605a23ace562616d163c62d7264bca8fbbca6c982e8756ed7",
+  "sources": {
+    "README.md": {
+      "sha256": "9893b108a0e3512605a23ace562616d163c62d7264bca8fbbca6c982e8756ed7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∃ N : ℕ, 3 ≤ N ∧\n  ∀ n : ℕ, N ≤ n →\n    ¬ (∀ p : ℕ, Nat.Prime p → p ∣ ((2 : ℕ) ^ n + 1) →\n      p ^ 2 ∣ ((2 : ℕ) ^ n + 1))\n)\n",
+    "state": "preparing",
+    "target_digest": "b18f024606a67b809aeeda90f95f825726d7e9f89acb7ea28321da23b8e51658"
+  },
+  "target_id": "proposition"
+}
