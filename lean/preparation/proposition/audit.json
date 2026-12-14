@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "指数 n 取 0、1、2 时，该加号分支给出 2、3、5，每项均有指数恰为一的素因子。",
+      "clause": "sequence",
+      "conclusion": "强幂数判定施加于完整的 2^n+1。该函数严格递增，强幂数项的有限性与产生这些项的下标有限性等价。",
+      "definitions": "底数由 (2 : ℕ) 固定为自然数，括号中的 + 1 位于幂外，所得正整数与双语题面的数列项一致。",
+      "dependencies": "冻结 Target.lean 第 6–7 行的自然数乘方与加法直接给出数列。严格递增来自底数二大于一。",
+      "hypotheses": "候选从印刷页 32 的幂数列选择加号。对 n 的约束只有自然数域及用于表达有限性的尾段下界。",
+      "nonvacuity": "指数 n=3 时值为 9，确有一个强幂数项。指数 n=4 时值为素数 17，确有一个非强幂数项。",
+      "quantifiers": "原句中的同一个指数 n 决定数列项。Lean 对每个纳入范围的 n 计算二的 n 次幂再加一。",
+      "scope_and_credit": "Erdős 原刊印刷页 32（PDF 第 8 页）有两种数列及各自的 ±。本站对应其中二的幂加一分支。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "取 n=0 多出的项为 2。Lean 阈值略去的 n=0、1、2 三项依次为 2、3、5，均为素数且非强幂数。",
+      "clause": "indices",
+      "conclusion": "若强幂数项只在有限多个下标出现，就能取大于全部这些下标且至少为三的 N。反向由 n<N 的有限性得到。",
+      "definitions": "自然数域包含零。原刊的正整数下标惯例与冻结稿的非负下标只相差零项，有限性在该改变下等价。",
+      "dependencies": "只用自然数前缀有限和有限子集有上界。固定上游声明第 35 行的 atTop.Eventually 也表达某阈值后的逐项性质。",
+      "hypotheses": "阈值 N 是存在量化的自然数，约束 3 ≤ N 允许选取任意更大的阈值，且尾段包括 n=N。",
+      "nonvacuity": "每个自然数阈值 N 都有 n=N 及更大的指数。若 N=3，取 n=3 得 9，表明该阈值本身并非一个见证。",
+      "quantifiers": "冻结稿将下标取为非负整数，Lean 中 ∀ n : ℕ 遍历这一域，N ≤ n 选出需要逐项检验的尾段。",
+      "scope_and_credit": "Erdős 印刷页 32 的有限下标措辞对应冻结稿第 13、35 行和 Target.lean 第 4–5 行。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "一没有素因子，故按全称条件为强幂数。零在题面定义域之外，并且零和一都不会成为本分支数列项。",
+      "clause": "powerful",
+      "conclusion": "内层全称等价于该项是强幂数。否定该全称在经典逻辑下等价于存在一个 p，满足 p 素、p 整除该项而 p² 不整除。",
+      "definitions": "印刷页 31 的 r-powerful 要求每个素因子指数至少为 r。取 r=2 得中英文题面的素因子平方整除判据。",
+      "dependencies": "核对的是 Target.lean 第 6–7 行的 Nat.Prime、自然数整除和 p ^ 2。上游以 Nat.Powerful 表示同一素因子条件。",
+      "hypotheses": "题面对正整数定义强幂数。Lean 将定义用在 2^n+1 上，此值对所有自然数 n 至少为二，故正性自动成立。",
+      "nonvacuity": "对 n=3 的值 9，唯一素因子 3 的平方整除 9。对 n=2 的值 5，素因子 5 的平方不整除 5。",
+      "quantifiers": "每个下标 n 固定后遍历所有自然数 p。只有 Nat.Prime p 且 p 整除该项时，才要求 p 的平方也整除该项。",
+      "scope_and_credit": "定义见 Erdős 印刷页 31（PDF 第 7 页），亦见 Erdős Problems #936 题面与 CrowdMath v1 摘要。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "否定式若从 N≥3 的阈值开始，对任意 B 取 N=max(3,B) 就得到 n≥B 的强幂数项。若已有任意大下标，则每个候选阈值都失败。",
+      "clause": "finiteness",
+      "conclusion": "目标给出 S 的有界性及有限性。若 S 有限，可取 N=1+max(S∪{2})。若目标有见证 N，则 S⊆{0,…,N−1}。",
+      "definitions": "记 S 为使 2^n+1 成为强幂数的自然数下标集合。有限性等价于 S 包含在某个自然数有限前缀中。",
+      "dependencies": "证明有限与有界的等价仅用自然数次序和有限集，转换否定使用经典量词律。冻结目标独立于条件性文献解答。",
+      "hypotheses": "阈值可向上增大到至少三，所以 3 ≤ N 不增加实质条件。abc 猜想只用于 CrowdMath 的条件性结果。",
+      "nonvacuity": "下标 3 产生强幂数 9，可用于检验量词方向。单个强幂数项只排除不超过该下标的阈值，否证需要任意大下标。",
+      "quantifiers": "目标为存在 N≥3，使所有 n≥N 均非强幂数。其经典否定为对每个 B∈ℕ 都有 n≥B 使该项为强幂数。",
+      "scope_and_credit": "Erdős 的有限性期望见印刷页 32 倒数第二段。CrowdMath v1 定理 2.3 给出 abc 条件下的肯定答案，固定 Formal Conjectures 第 39–41 行登记开放命题。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1c9168c6505df3224d62bcbebf9deac0188146e36f8b35a73dbb3071440693ec",
+  "repository": "lean4human/L4H-20261214-223149-27B5-PowerfulPowersOfTwoPlusOneAreFinite",
+  "reviewer_operation": "site-review-2w48vQz3D3EAwMZTTMD-voQnKHW4imQ53ZYqVM3fG_4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "直接读 Er76d 印刷页 32（PDF 第 8 页）倒数第二段的两个 ± 及有限性原句，并对照印刷页 31 的定义。四支都有限等价于四个下标集合分别有限，因此 2^n+1 是可独立回答的一支。冻结命题断言这一支的整个集合有限，其证明给出肯定答案，其否定给出任意大下标处的强幂数项。原段对 Q_r 的估计、减一和阶乘分支各有自己的范围。CrowdMath 定理 2.3 在 abc 下涵盖所选分支，正式目标的假设保持原问范围。",
+  "source_digest": "9893b108a0e3512605a23ace562616d163c62d7264bca8fbbca6c982e8756ed7",
+  "target_id": "proposition"
+}
