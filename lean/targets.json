@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-223149-27B5-PowerfulPowersOfTwoPlusOneAreFinite",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "b18f024606a67b809aeeda90f95f825726d7e9f89acb7ea28321da23b8e51658",
+      "source": {
+        "revision": "67e7937125e1d15c6d47c7512afcd7620726917d",
+        "path": "README.md",
+        "sha256": "9260f14ed5629227c12881f7f937e894e0994126601d1fa3fca0e2c90f1f05d6",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed p. 32 (PDF p. 8), the finiteness expectation in the sentence beginning “One would expect”, for powers of two plus one.",
+        "prior_credit": "P. A. CrowdMath proved conditional finiteness under the abc conjecture in Theorem 2.3, with base two and positive shift one. The Formal Conjectures authors recorded the finiteness statement in Lean."
+      },
+      "reading": {
+        "en": {
+          "statement": "Are there only finitely many indices $n$ for which $2^n+1$ is a powerful positive integer?",
+          "title": "Finiteness of powerful values among powers of two plus one (Erdős Problem 936)",
+          "value": "The target captures whether the indices yielding powerful values among powers of two plus one form a finite set. Its negation asserts powerful values at arbitrarily large indices."
+        },
+        "zh": {
+          "statement": "使 $2^n+1$ 成为强幂数的下标 $n$ 是否只有有限多个？",
+          "title": "二的幂加一中强幂数的有限性（Erdős 第 936 题）",
+          "value": "该目标刻画二的幂加一产生强幂数的下标是否有限。其否定断言任意大的下界以上仍有下标产生强幂数。"
+        }
+      }
+    }
+  }
 }
